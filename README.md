@@ -11,6 +11,14 @@ Tout le jeu tient dans un seul fichier : `index.html`.
 - **Sur ton ordinateur** : télécharge `index.html` et ouvre-le dans ton navigateur.
 - **En ligne avec GitHub Pages** : dans le dépôt, va dans *Settings → Pages*, choisis la branche `main` et le dossier `/ (root)`, puis enregistre. Le jeu sera disponible quelques minutes plus tard à l'adresse `https://matgeb9.github.io/Potager_Maudit/`.
 
+### L'installer comme une appli
+
+Le jeu a sa propre icône (un zombie qui sort du potager sous la lune).
+- **iPhone** : ouvre le lien dans Safari, touche **Partager** puis **Sur l'écran d'accueil**. Le jeu s'ouvre ensuite en plein écran.
+- **Mac** : dans Safari (macOS Sonoma ou plus récent), menu **Fichier → Ajouter au Dock**.
+
+L'appli installée garde sa propre partie, séparée de celle du navigateur : utilise **Enregistrer dans un fichier** / **Ouvrir un fichier** pour la déplacer.
+
 ## Sauvegarde
 
 - La partie est enregistrée automatiquement dans le navigateur. Dans l'artefact sur claude.ai, elle est aussi synchronisée avec ton compte Claude.
