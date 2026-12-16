@@ -9,6 +9,29 @@ Tu cultives des légumes **et des zombies** dans ton potager. Les légumes rappo
 Tout le jeu tient dans un seul fichier : `index.html`.
 
 - **Sur ton ordinateur** : télécharge `index.html` et ouvre-le dans ton navigateur.
-- **En ligne avec GitHub Pages** : dans le dépôt, va dans *Settings → Pages*, choisis la branche `main` et le dossier `/ (root)`, puis enregistre. Le jeu sera disponible quelques minutes plus tard à l'adresse `https://<ton-pseudo>.github.io/<nom-du-dépôt>/`.
+- **En ligne avec GitHub Pages** : dans le dépôt, va dans *Settings → Pages*, choisis la branche `main` et le dossier `/ (root)`, puis enregistre. Le jeu sera disponible quelques minutes plus tard à l'adresse `https://matgeb9.github.io/Potager_Maudit/`.
 
 La partie est sauvegardée dans le navigateur. Le menu **Plus** donne un code de sauvegarde à copier pour la transférer sur un autre appareil.
+
+## Ce qu'on trouve dans le jeu
+
+### Au potager
+- **Missions** : une grande mission qui raconte la progression, et deux missions du moment, avec pièces, cerveaux et expérience à la clé.
+- **Feu follet doré** : il passe de temps en temps au-dessus du potager. Attrape-le pour des pièces, un cerveau ou une « pousse éclair ».
+- **Bonus quotidien en série** : il grossit chaque jour de suite, le 7ᵉ jour rapporte 3 cerveaux.
+- Les zombies récoltés sortent de terre et rentrent au caveau à pied, et une partie de ta horde se promène dans le potager.
+
+### En invasion
+- **Talents** : chaque espèce de zombie a le sien (le rôdeur se relève, la fermière galvanise ses voisins, le sprinteur esquive les tirs, le costaud repousse, le croqueur se soigne en mordant, la momie ralentit, le bûcheron frappe deux ennemis, le chevalier encaisse).
+- **Hurlement** : une jauge se remplit pendant le combat ; déclenchée, elle rend ta horde plus forte et plus rapide pendant quelques secondes.
+- **Étoiles** : 3 étoiles si personne ne tombe, et un bonus de cerveaux la première fois.
+- La liste des invasions montre les défenseurs et la difficulté estimée face à ta horde, et le combat peut passer en vitesse ×2.
+
+### Graphismes et sons
+- Nuit plus vivante : nuages qui passent devant la lune, étoiles filantes, mer de brume sous l'île, champignons lumineux, lucioles, halo de la lanterne.
+- Sol texturé, ombres sous les objets, plantations et labours qui « poussent » à l'écran.
+- Pièces, cerveaux et expérience qui volent vers les compteurs, confettis aux passages de niveau et aux victoires.
+- Effets de combat : impacts, poussière, secousses, défenseurs qui prennent la fuite.
+- Petits sons synthétisés (aucun fichier à charger), désactivables dans **Plus → Options**.
+
+Les anciennes sauvegardes se chargent telles quelles.
