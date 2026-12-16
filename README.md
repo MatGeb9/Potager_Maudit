@@ -11,7 +11,14 @@ Tout le jeu tient dans un seul fichier : `index.html`.
 - **Sur ton ordinateur** : télécharge `index.html` et ouvre-le dans ton navigateur.
 - **En ligne avec GitHub Pages** : dans le dépôt, va dans *Settings → Pages*, choisis la branche `main` et le dossier `/ (root)`, puis enregistre. Le jeu sera disponible quelques minutes plus tard à l'adresse `https://matgeb9.github.io/Potager_Maudit/`.
 
-La partie est sauvegardée dans le navigateur. Le menu **Plus** donne un code de sauvegarde à copier pour la transférer sur un autre appareil.
+## Sauvegarde
+
+- La partie est enregistrée automatiquement dans le navigateur. Dans l'artefact sur claude.ai, elle est aussi synchronisée avec ton compte Claude.
+- Pour jouer sur plusieurs appareils (Mac et iPhone par exemple), va dans **Plus → Sauvegarde** :
+  - **Enregistrer dans un fichier** crée un fichier `potager-maudit-AAAA-MM-JJ.json`. Range-le dans iCloud Drive (sur iPhone : *Enregistrer dans Fichiers*).
+  - **Ouvrir un fichier** recharge ce fichier sur l'autre appareil, après confirmation. Sur ordinateur, tu peux aussi glisser le fichier sur la fenêtre du jeu.
+- Une pastille orange sur **Plus** rappelle d'enregistrer un fichier quand la partie n'est pas synchronisée et que le dernier fichier date de plus d'une semaine.
+- Le code de sauvegarde à copier-coller reste disponible.
 
 ## Ce qu'on trouve dans le jeu
 
