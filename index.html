@@ -63,6 +63,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
 .tb:active{transform:translateY(2px)}
 .tb .cnt{position:absolute;top:-8px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--slime);color:#1e3a10;font:900 13px/22px Nunito,sans-serif;text-align:center}
 .tb.hot{border-color:var(--pump)}
+.tb .dot{position:absolute;top:7px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--pump);box-shadow:0 0 0 2px var(--panel)}
 .chips{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}
 .chip{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px 4px 14px;border-radius:22px;background:rgba(42,32,68,.95);border:2px solid var(--edge);font:800 15px/1.2 Nunito,sans-serif}
 .chip button{height:34px;padding:0 12px;border-radius:17px;background:var(--panel2);font:800 14px Nunito,sans-serif}
@@ -103,7 +104,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outlin
     <button class="tb" data-tool="seeds" aria-pressed="false"><svg aria-hidden="true"><use href="#i-seed"/></svg>Semer</button>
     <button class="tb" data-tool="horde"><svg aria-hidden="true"><use href="#i-horde"/></svg>Horde<span class="cnt" id="hcnt">0</span></button>
     <button class="tb hot" data-tool="raid"><svg aria-hidden="true"><use href="#i-torch"/></svg>Raid</button>
-    <button class="tb" data-tool="plus"><svg aria-hidden="true"><use href="#i-more"/></svg>Plus</button>
+    <button class="tb" data-tool="plus"><svg aria-hidden="true"><use href="#i-more"/></svg>Plus<span class="dot" hidden></span></button>
   </nav>
 
 <style>
@@ -325,7 +326,7 @@ let S=null;
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function newState(){const t=Date.now();return{v:1,savedAt:0,coins:250,brains:5,xp:0,level:1,size:6,crypt:0,uid:4,daily:today(),tut:0,
  plots:{'1,1':{k:'c',id:'radis',t:t-3*MIN},'2,1':{k:'c',id:'carotte',t:t-16*MIN},'1,2':{k:'z',id:'rodeur',t:t-11*MIN},'2,2':{k:'c',id:'radis',t:t-50e3},'3,1':{k:'c',id:'carotte',t:t-6*MIN},'3,2':{k:'s'},'4,2':{k:'s'},'1,3':{k:'s'},'2,3':{k:'z',id:'rodeur',t:t-4*MIN},'4,4':{k:'c',id:'carotte',t:t-9*MIN}},
- horde:[{u:1,id:'rodeur',m:null},{u:2,id:'rodeur',m:null},{u:3,id:'rodeur',m:'radis'}],raids:{},stats:{harvest:0,zombies:0,mut:0,raids:0,plow:0,fert:0,earn:0,wisp:0,howl:0,crop:{}},streak:1,mute:0,bs:1,q:null}}
+ horde:[{u:1,id:'rodeur',m:null},{u:2,id:'rodeur',m:null},{u:3,id:'rodeur',m:'radis'}],raids:{},stats:{harvest:0,zombies:0,mut:0,raids:0,plow:0,fert:0,earn:0,wisp:0,howl:0,crop:{}},streak:1,mute:0,bs:1,q:null,exp:0}}
 const STK=['harvest','zombies','mut','raids','plow','fert','earn','wisp','howl'];
 function clean(s){if(!s||typeof s!=='object'||s.v!==1)return null;const n=(v,d)=>Number.isFinite(v)?v:d;const o=newState();o.plots={};o.horde=[];
  o.coins=Math.max(0,n(s.coins,0));o.brains=Math.max(0,n(s.brains,0));o.xp=Math.max(0,n(s.xp,0));o.level=clamp(n(s.level,1)|0,1,99);o.size=SIZES.includes(s.size)?s.size:6;o.crypt=clamp(n(s.crypt,0)|0,0,CRYPT.length-1);o.daily=typeof s.daily==='string'?s.daily.slice(0,12):'';o.tut=n(s.tut,9);o.savedAt=n(s.savedAt,0);
@@ -336,7 +337,7 @@ function clean(s){if(!s||typeof s!=='object'||s.v!==1)return null;const n=(v,d)=
  for(const r of RAIDS){const v=s.raids&&s.raids[r.id];if(v)o.raids[r.id]={t:n(v.t,0),w:Math.max(0,n(v.w,0)|0),s:clamp(n(v.s,0)|0,0,3)}}
  for(const k of STK)o.stats[k]=Math.max(0,n(s.stats&&s.stats[k],0)|0);
  for(const c of CROPS)o.stats.crop[c.id]=Math.max(0,n(s.stats&&s.stats.crop&&s.stats.crop[c.id],0)|0);
- o.streak=clamp(n(s.streak,1)|0,1,1e5);o.mute=s.mute?1:0;o.bs=s.bs===2?2:1;o.q=qClean(s.q);
+ o.streak=clamp(n(s.streak,1)|0,1,1e5);o.mute=s.mute?1:0;o.bs=s.bs===2?2:1;o.q=qClean(s.q);o.exp=Math.max(0,n(s.exp,0));
  if(o.xp<need(o.level))o.xp=need(o.level);return o}
 function loadLocal(){try{return clean(JSON.parse(localStorage.getItem(LS)))}catch(e){return null}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -353,7 +354,7 @@ async function cloudInit(){try{if(!window.claude||!window.claude.use){cloud.st='
  const d=snap&&snap.exists?snap.data():null,rs=d&&d.save?clean(JSON.parse(JSON.stringify(d.save))):null;
  if(rs&&(rs.savedAt||0)>(S.savedAt||0)+1000){S=rs;saveLocal();afterLoad(false);toast('Partie récupérée depuis ton compte')}
  cloud.st='cloud';cloudTxt();if(!rs||(S.savedAt||0)>(rs.savedAt||0))cloudWrite()}catch(e){cloud.st='local';cloud.ref=null;cloudTxt()}}
-function cloudTxt(){const el=document.getElementById('cloudTxt');if(!el)return;el.textContent=cloud.st==='cloud'?'Ta partie est synchronisée avec ton compte : tu la retrouves sur ton iPhone comme sur ton ordinateur.':cloud.st==='wait'?'Connexion à ton compte en cours…':cloud.st==='err'?'La synchronisation a échoué, elle sera retentée. Ta partie reste gardée dans ce navigateur.':'Ta partie est gardée dans ce navigateur. Copie le code de sauvegarde de temps en temps.'}
+function cloudTxt(){renderDot();const el=document.getElementById('cloudTxt');if(!el)return;el.textContent=cloud.st==='cloud'?'Ta partie est synchronisée avec ton compte : tu la retrouves sur ton iPhone comme sur ton ordinateur.':cloud.st==='wait'?'Connexion à ton compte en cours…':cloud.st==='err'?'La synchronisation a échoué, elle sera retentée. Ta partie reste gardée dans ce navigateur.':'Ta partie est gardée dans ce navigateur. Enregistre-la dans un fichier de temps en temps pour ne pas la perdre.'}
 
 /* ---------- règles ---------- */
 const dur=p=>(p.k==='c'?CROP[p.id]:ZB[p.id]).time;
@@ -802,9 +803,9 @@ function hudTick(dt){for(const k of['coins','brains']){const tg=Math.max(0,S[k]-
 /* ---------- interface ---------- */
 let toastT=0;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)}
 const mq=[];function modal(html,ok){mq.push({html,ok});if(mq.length===1)showM()}
-function showM(){const m=mq[0];if(!m)return;$('#mBody').innerHTML=m.html;$('#modal').hidden=false;drawMinis($('#mBody'));const b=$('#mBody [data-ok]');if(b)b.focus()}
-$('#modal').addEventListener('click',e=>{if(!e.target.closest('[data-ok]'))return;const m=mq.shift();$('#modal').hidden=true;if(m&&m.ok)m.ok();if(mq.length)showM()});
-function updHud(){$('#lvl').textContent=S.level;const a=need(S.level),b=need(S.level+1);$('#xpf').style.width=clamp((S.xp-a)/(b-a)*100,0,100)+'%';$('#xpt').textContent=fmtN(Math.max(0,S.xp-a))+' / '+fmtN(b-a)+' XP';$('#hcnt').textContent=S.horde.length+'/'+cap();renderQuest()}
+function showM(){const m=mq[0];if(!m)return;$('#toast').classList.remove('on');$('#mBody').innerHTML=m.html;$('#modal').hidden=false;drawMinis($('#mBody'));const b=$('#mBody [data-ok]');if(b)b.focus()}
+$('#modal').addEventListener('click',e=>{const ok=e.target.closest('[data-ok]');if(!ok&&!e.target.closest('[data-no]'))return;const m=mq.shift();$('#modal').hidden=true;if(ok&&m&&m.ok)m.ok();if(mq.length)showM()});
+function updHud(){renderDot();$('#lvl').textContent=S.level;const a=need(S.level),b=need(S.level+1);$('#xpf').style.width=clamp((S.xp-a)/(b-a)*100,0,100)+'%';$('#xpt').textContent=fmtN(Math.max(0,S.xp-a))+' / '+fmtN(b-a)+' XP';$('#hcnt').textContent=S.horde.length+'/'+cap();renderQuest()}
 function checkLevel(){let up=0;while(S.level<60&&S.xp>=need(S.level+1)){up=1;S.level++;const bc=40*S.level;S.brains+=2;S.coins+=bc;
  const un=[...CROPS,...ZOMBIES].filter(x=>x.lvl===S.level).map(x=>x.n);
  if(EXPAND.some(e=>e&&e.lvl===S.level))un.push('agrandissement du potager');if(CRYPT.some(e=>e.lvl===S.level))un.push('agrandissement du caveau');
@@ -906,8 +907,8 @@ function renderSheet(){const b=$('#shBody'),t=$('#shTitle');let h='';
   h='<h3>Potager</h3><div class="cap"><div><b>'+S.size+' × '+S.size+'</b><small>'+(nx?'passe à '+SIZES[si+1]+' × '+SIZES[si+1]:'taille maximale')+'</small></div>'+(nx?(S.level<nx.lvl?'<span class="lock">Niveau '+nx.lvl+'</span>':'<button class="buy" data-act="expand"'+(S.coins>=nx.cost?'':' disabled')+'>'+coinI+fmtN(nx.cost)+'</button>'):'')+'</div>';
   h+='<h3>Ta progression</h3><dl class="stats"><div><dt>Récoltes</dt><dd>'+fmtN(S.stats.harvest)+'</dd></div><div><dt>Zombies levés</dt><dd>'+fmtN(S.stats.zombies)+'</dd></div><div><dt>Mutations</dt><dd>'+fmtN(S.stats.mut)+'</dd></div><div><dt>Invasions gagnées</dt><dd>'+fmtN(S.stats.raids)+'</dd></div><div><dt>Feux follets attrapés</dt><dd>'+fmtN(S.stats.wisp)+'</dd></div><div><dt>Jours de suite</dt><dd>'+fmtN(S.streak)+'</dd></div></dl>';
   h+='<h3>Options</h3><div class="btns"><button class="ghost" data-act="snd" aria-pressed="'+(!S.mute)+'">Son : '+(S.mute?'coupé':'activé')+'</button></div>';
-  h+='<h3>Sauvegarde</h3><p class="hint" id="cloudTxt"></p><div class="btns"><button class="ghost" data-act="copy">Copier le code de sauvegarde</button></div><label class="lab" for="imp">Coller un code pour charger une partie</label><textarea id="imp" rows="3" spellcheck="false" autocomplete="off"></textarea><div class="btns" style="margin-top:8px"><button class="ghost" data-act="import">Charger ce code</button><button class="ghost danger" data-act="reset">Recommencer à zéro</button></div>';
-  h+='<h3>Comment jouer</h3><ul class="howto"><li>Laboure l\'herbe avec la bêche, puis sème légumes et zombies. Tout pousse en temps réel, même quand le jeu est fermé.</li><li>Les légumes rapportent des pièces et de l\'expérience. Les zombies rejoignent ta horde et se promènent dans le potager.</li><li>Un zombie qui pousse à côté de légumes, mûrs de préférence, peut muter et hériter de leur force.</li><li>Chaque espèce de zombie a son talent : le rôdeur se relève, la fermière galvanise, le croqueur se soigne en mordant…</li><li>En invasion, remplis la jauge de hurlement puis déclenche-la : ta horde frappe plus fort et plus vite pendant quelques secondes.</li><li>Les missions, en haut à gauche, donnent un but et des récompenses. Attrape aussi les feux follets dorés qui passent au-dessus du potager.</li><li>Les cerveaux servent d\'engrais pour finir une pousse tout de suite, et à acheter les zombies rares.</li><li>Pince pour zoomer, glisse pour te déplacer. Le caveau en haut du potager ouvre ta horde.</li></ul>'}
+  h+='<h3>Sauvegarde</h3><p class="hint" id="cloudTxt"></p><div class="btns"><button class="buy" data-act="fsave">Enregistrer dans un fichier</button><button class="ghost" data-act="fopen">Ouvrir un fichier</button></div><p class="hint">'+(S.exp?'Dernier fichier enregistré le '+fmtDate(S.exp)+'. ':'Aucun fichier enregistré pour l\'instant. ')+'Range le fichier dans iCloud Drive : tu pourras le rouvrir sur ton Mac comme sur ton iPhone avec «\u00a0Ouvrir un fichier\u00a0».</p><div class="btns"><button class="ghost" data-act="copy">Copier le code de sauvegarde</button></div><label class="lab" for="imp">Ou colle un code pour charger une partie</label><textarea id="imp" rows="3" spellcheck="false" autocomplete="off"></textarea><div class="btns" style="margin-top:8px"><button class="ghost" data-act="import">Charger ce code</button><button class="ghost danger" data-act="reset">Recommencer à zéro</button></div>';
+  h+='<h3>Comment jouer</h3><ul class="howto"><li>Laboure l\'herbe avec la bêche, puis sème légumes et zombies. Tout pousse en temps réel, même quand le jeu est fermé.</li><li>Les légumes rapportent des pièces et de l\'expérience. Les zombies rejoignent ta horde et se promènent dans le potager.</li><li>Un zombie qui pousse à côté de légumes, mûrs de préférence, peut muter et hériter de leur force.</li><li>Chaque espèce de zombie a son talent : le rôdeur se relève, la fermière galvanise, le croqueur se soigne en mordant…</li><li>En invasion, remplis la jauge de hurlement puis déclenche-la : ta horde frappe plus fort et plus vite pendant quelques secondes.</li><li>Les missions, en haut à gauche, donnent un but et des récompenses. Attrape aussi les feux follets dorés qui passent au-dessus du potager.</li><li>Les cerveaux servent d\'engrais pour finir une pousse tout de suite, et à acheter les zombies rares.</li><li>Pince pour zoomer, glisse pour te déplacer. Le caveau en haut du potager ouvre ta horde.</li><li>Pour jouer sur plusieurs appareils, enregistre ta partie dans un fichier (Plus, Sauvegarde) et range-le dans iCloud Drive.</li></ul>'}
  else if(curSheet==='quests'){t.textContent='Missions';h='<p class="hint">Accomplis ces missions pour gagner des pièces, des cerveaux et de l\'expérience. Une nouvelle arrive dès que tu réclames la précédente.</p>';
   S.q.a.forEach((m,i)=>{const ok=qDone(m),lk=qLock(m);h+='<div class="mi'+(ok?' ok':'')+'"><div><b>'+qText(m)+'</b><small>'+(m.s?'Grande mission':'Mission du moment')+' · '+qShow(m)+(lk&&!ok?' · niveau '+lk+' requis':'')+'</small><div class="prog"><i style="width:'+(qPct(m)*100).toFixed(1)+'%"></i></div><div class="rw">'+rewHTML(m.r)+'</div></div>'+(ok?'<button class="buy" data-claim="'+i+'">Réclamer</button>':'')+'</div>'})}
  b.innerHTML=h;drawMinis(b);cloudTxt()}
@@ -918,6 +919,8 @@ $('#shBody').addEventListener('click',e=>{const t=e.target.closest('button');if(
  if(t.dataset.free){if(!t.classList.contains('armed')){t.classList.add('armed');t.textContent='Confirmer ?';return}const u=+t.dataset.free,z=S.horde.find(x=>x.u===u);if(z){S.horde=S.horde.filter(x=>x!==z);S.coins+=sellZ(z);updHud();saveSoon();renderSheet()}return}
  if(t.dataset.raid){startRaid(RAIDS.find(r=>r.id===t.dataset.raid));return}
  switch(t.dataset.act){
+  case'fsave':exportSave();break;
+  case'fopen':impF.click();break;
   case'snd':S.mute=S.mute?0:1;saveSoon();renderSheet();if(!S.mute)SFX.play('done');break;
   case'crypt':{const nx=CRYPT[S.crypt+1];if(nx&&pay(nx.cost)){S.crypt++;updHud();saveSoon();renderSheet();toast('Caveau agrandi : '+cap()+' places')}break}
   case'expand':{const si=SIZES.indexOf(S.size),nx=EXPAND[si+1];if(nx&&pay(nx.cost)){S.size=SIZES[si+1];cam.user=false;fit();updHud();saveSoon();renderSheet();toast('Ton potager passe à '+S.size+' × '+S.size)}break}
@@ -928,7 +931,32 @@ function drawMinis(root){root.querySelectorAll('canvas[data-k]').forEach(cn=>{co
  if(k==='crop'){c.translate(sz/2,sz*.86);c.scale(sz/60,sz/60);ell(c,0,1,16,5);paint(c,'#6b3f24');CD[id](c,1,1,0)}
  else if(k==='zombie')drawZombie(c,sz/2-sz*.04,sz*.93,sz/60,{id,m:cn.dataset.m||null},0,{});
  else if(k==='foe')drawHuman(c,sz*.6,sz*.93,sz/(FOES[id]&&FOES[id].big?86:60),id,0,{f:-1})})}
-setInterval(()=>{if(!S)return;popTick();renderChips();qCheck();if(curSheet==='raids'){let again=false;document.querySelectorAll('[data-until]').forEach(el=>{const l=+el.dataset.until-Date.now();if(l<=0)again=true;else el.textContent=fmtDur(l)});if(again)renderSheet()}if(B&&!B.over)$('#bWave').textContent=waveTxt()},1000);
+setInterval(()=>{if(!S)return;popTick();renderChips();qCheck();renderDot();if(curSheet==='raids'){let again=false;document.querySelectorAll('[data-until]').forEach(el=>{const l=+el.dataset.until-Date.now();if(l<=0)again=true;else el.textContent=fmtDur(l)});if(again)renderSheet()}if(B&&!B.over)$('#bWave').textContent=waveTxt()},1000);
+
+/* ---------- sauvegarde dans un fichier ---------- */
+let dlNs;const WEEK=7*24*HR;
+const inClaude=()=>!!(window.claude&&window.claude.use);
+async function getDl(){if(dlNs!==undefined)return dlNs;if(!inClaude())return dlNs=null;try{dlNs=await window.claude.use('downloads')}catch(e){dlNs=null}return dlNs}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function saveName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return'potager-maudit-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json'}
+function renderDot(){const el=document.querySelector('.tb[data-tool="plus"] .dot');if(!el||!S)return;el.hidden=!(cloud.st!=='cloud'&&cloud.st!=='wait'&&S.level>=2&&Date.now()-(S.exp||0)>WEEK)}
+function savedOk(msg){S.exp=Date.now();saveSoon();toast(msg);SFX.play('claim');if(curSheet==='plus')renderSheet();renderDot()}
+async function exportSave(){if(B)return;S.savedAt=Date.now();const name=saveName(),txt=JSON.stringify({jeu:'potager-maudit',format:1,partie:S});
+ if(inClaude()){const dl=dlNs!==undefined?dlNs:await getDl();if(!dl){toast('Ici, utilise plutôt le code de sauvegarde : ta partie est déjà gardée dans ton compte');return}
+  try{await dl.save({filename:name,data:txt});savedOk('Partie enregistrée')}catch(e){const c=e&&e.code;toast(c==='declined'?'Enregistrement annulé':c==='rate_limited'?'Une fenêtre d\'enregistrement est déjà ouverte':c==='host_unavailable'?'Cette appli ne sait pas enregistrer de fichier : ouvre le jeu dans un navigateur':'Enregistrement impossible ici : utilise le code de sauvegarde')}return}
+ let file=null;try{file=new File([txt],name,{type:'application/json'})}catch(e){}
+ if(file&&navigator.canShare&&matchMedia('(pointer:coarse)').matches){let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){}
+  if(ok){try{await navigator.share({files:[file],title:'Potager maudit'});savedOk('Partie enregistrée');return}catch(e){if(e&&e.name==='AbortError'){toast('Enregistrement annulé');return}}}}
+ try{const url=URL.createObjectURL(file||new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);savedOk('Partie enregistrée dans tes téléchargements')}catch(e){toast('Enregistrement impossible : utilise le code de sauvegarde')}}
+const impF=document.createElement('input');impF.type='file';impF.accept='.json,application/json,text/plain';impF.id='impF';impF.hidden=true;document.body.appendChild(impF);
+impF.addEventListener('change',()=>{const f=impF.files&&impF.files[0];impF.value='';if(f)readSave(f)});
+function readSave(f){if(B){toast('Termine l\'invasion avant de charger une partie');return}if(f.size>4e6){toast('Ce fichier est trop gros pour être une partie');return}const r=new FileReader();r.onload=()=>offerLoad(parseSave(String(r.result||'')));r.onerror=()=>toast('Impossible de lire ce fichier');r.readAsText(f)}
+function parseSave(txt){txt=txt.trim();let o=null;try{o=JSON.parse(txt)}catch(e){try{o=JSON.parse(decodeURIComponent(escape(atob(txt))))}catch(e2){}}if(o&&o.jeu==='potager-maudit'&&o.partie)o=o.partie;return clean(o)}
+function offerLoad(s){if(!s){toast('Ce fichier ne contient pas de partie de Potager maudit');SFX.play('error');return}const z=s.horde.length;
+ modal('<h2>Charger cette partie ?</h2><p><b>Niveau '+s.level+'</b> · '+fmtN(s.coins)+' pièces · '+z+' zombie'+(z>1?'s':'')+'</p>'+(s.savedAt?'<p>Enregistrée le '+fmtDate(s.savedAt)+'.</p>':'')+'<p>Ta partie actuelle (niveau '+S.level+') sera remplacée.</p><div class="btns" style="justify-content:center;margin-top:16px"><button class="ghost" data-no>Annuler</button><button class="buy" data-ok>Charger</button></div>',
+  ()=>{S=s;S.savedAt=Date.now();saveLocal();cloudWrite();afterLoad(false);closeSheet();toast('Partie chargée');SFX.play('claim')})}
+document.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();readSave(f)});
 
 /* ---------- pointeur ---------- */
 const ptr=new Map();let g=null;
@@ -1080,9 +1108,9 @@ function afterLoad(fresh){mode={t:'main'};sel=null;cam.user=false;setMode({t:'ma
  if(fresh||S.tut===0){S.tut=Math.max(S.tut,1);setTimeout(()=>toast('Touche ce qui brille pour récolter. Le zombie qui sort de terre rejoint ta horde.'),700)}
  else{const n=readyList().length;if(n)setTimeout(()=>toast(n+' récolte'+(n>1?'s':'')+' t\'attend'+(n>1?'ent':'')+' au potager'),700)}}
 function start(data){const h=data&&data.v===1?clean(data):null,l=loadLocal();S=h&&(!l||h.savedAt>=l.savedAt)?h:l;const fresh=!S;if(!S){S=newState();S.savedAt=Date.now();saveLocal()}
- afterLoad(fresh);window.addEventListener('resize',resize);requestAnimationFrame(loop);setTimeout(cloudInit,60);
+ afterLoad(fresh);window.addEventListener('resize',resize);requestAnimationFrame(loop);setTimeout(cloudInit,60);setTimeout(getDl,400);
  if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
- if(location.hash==='#debug')window.PM={w2s:(i,j)=>{const p=tc(i,j),r=cv.getBoundingClientRect(),q=w2s(p.x,p.y);return{x:q.x+r.left,y:q.y+r.top}},get S(){return S},tapAt,act,harvestAll,startRaid:id=>startRaid(RAIDS.find(r=>r.id===id)),deployAll:()=>{if(B){B.auto=B.tray.slice()}},speed:k=>{spd=k},openSheet,get B(){return B},spawnWisp:()=>{gwN=1e-6},get gw(){return gw},wispXY:()=>{if(!gw)return null;const r=cv.getBoundingClientRect(),p=w2s(gw.x,gw.y);return{x:p.x+r.left,y:p.y+r.top}},fillRage:()=>{if(B)B.rage=100},ratio:id=>{const r=RAIDS.find(x=>x.id===id);return S.horde.reduce((a,x)=>a+zPow(x),0)/r.waves.flat().reduce((a,i)=>a+fPow(i),0)},setHorde:l=>{S.horde=l.map((z,k)=>({u:5000+k,id:z.id,m:z.m||null}))},simRaid:(id,hw)=>{startRaid(RAIDS.find(r=>r.id===id));B.auto=B.tray.slice();let n=0;while(B&&!B.shown&&n++<40000){bStep(.05);if(hw&&B.rage>=100&&!B.over){const el=$('#bHowl');el.disabled=false;el.click()}}const o=B?B.res+':'+B.dead.length+'/'+B.sent:'none';let ok,g=0;while((ok=document.querySelector('#modal:not([hidden]) [data-ok]'))&&g++<9)ok.click();return o},get dpr(){return DPR},get roam(){return roam},get walkers(){return walkers},qCheck,qClaim}}
+ if(location.hash==='#debug')window.PM={w2s:(i,j)=>{const p=tc(i,j),r=cv.getBoundingClientRect(),q=w2s(p.x,p.y);return{x:q.x+r.left,y:q.y+r.top}},get S(){return S},tapAt,act,harvestAll,startRaid:id=>startRaid(RAIDS.find(r=>r.id===id)),deployAll:()=>{if(B){B.auto=B.tray.slice()}},speed:k=>{spd=k},openSheet,get B(){return B},spawnWisp:()=>{gwN=1e-6},get gw(){return gw},wispXY:()=>{if(!gw)return null;const r=cv.getBoundingClientRect(),p=w2s(gw.x,gw.y);return{x:p.x+r.left,y:p.y+r.top}},fillRage:()=>{if(B)B.rage=100},ratio:id=>{const r=RAIDS.find(x=>x.id===id);return S.horde.reduce((a,x)=>a+zPow(x),0)/r.waves.flat().reduce((a,i)=>a+fPow(i),0)},setHorde:l=>{S.horde=l.map((z,k)=>({u:5000+k,id:z.id,m:z.m||null}))},simRaid:(id,hw)=>{startRaid(RAIDS.find(r=>r.id===id));B.auto=B.tray.slice();let n=0;while(B&&!B.shown&&n++<40000){bStep(.05);if(hw&&B.rage>=100&&!B.over){const el=$('#bHowl');el.disabled=false;el.click()}}const o=B?B.res+':'+B.dead.length+'/'+B.sent:'none';let ok,g=0;while((ok=document.querySelector('#modal:not([hidden]) [data-ok]'))&&g++<9)ok.click();return o},get dpr(){return DPR},get roam(){return roam},get walkers(){return walkers},qCheck,qClaim,exportSave,readText:t=>offerLoad(parseSave(t)),get exp(){return S.exp},get cloud(){return cloud.st}}}
 document.addEventListener('visibilitychange',()=>{if(!S)return;if(document.hidden){saveLocal();clearTimeout(cloudT);cloudWrite()}else{updHud();renderChips()}});
 const hot=window.claude&&window.claude.hot;if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data?hot.data:{});
 }
