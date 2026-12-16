@@ -31,13 +31,15 @@ L'appli installée garde sa propre partie, séparée de celle du navigateur : ut
 ## Ce qu'on trouve dans le jeu
 
 ### Au potager
+- **Un potager qui s'agrandit jusqu'à 16 × 16** et un caveau jusqu'à 28 places.
 - **Missions** : une grande mission qui raconte la progression, et deux missions du moment, avec pièces, cerveaux et expérience à la clé.
 - **Feu follet doré** : il passe de temps en temps au-dessus du potager. Attrape-le pour des pièces, un cerveau ou une « pousse éclair ».
 - **Bonus quotidien en série** : il grossit chaque jour de suite, le 7ᵉ jour rapporte 3 cerveaux.
 - Les zombies récoltés sortent de terre et rentrent au caveau à pied, et une partie de ta horde se promène dans le potager.
 
 ### En invasion
-- **Talents** : chaque espèce de zombie a le sien (le rôdeur se relève, la fermière galvanise ses voisins, le sprinteur esquive les tirs, le costaud repousse, le croqueur se soigne en mordant, la momie ralentit, le bûcheron frappe deux ennemis, le chevalier encaisse).
+- **13 espèces de zombies**, chacune avec son talent : le rôdeur se relève, la fermière galvanise ses voisins, le sprinteur esquive les tirs, le costaud repousse, le croqueur se soigne en mordant, la momie ralentit, le bûcheron frappe deux ennemis, le chevalier encaisse, la sorcière lance des potions de loin, le ballonné explose en tombant, le jardinier soigne la horde, le mastodonte piétine tout autour de lui et le roi des morts relève un zombie tombé.
+- **11 invasions**, de la ferme Dupuis au QG des chasseurs de zombies, en passant par la boulangerie, la caserne des pompiers, l'hôpital de campagne et le laboratoire du savant. Les nouveaux défenseurs lancent des baguettes, arrosent au jet d'eau, soignent leurs alliés ou tirent au pistolet à rayons.
 - **Hurlement** : une jauge se remplit pendant le combat ; déclenchée, elle rend ta horde plus forte et plus rapide pendant quelques secondes.
 - **Étoiles** : 3 étoiles si personne ne tombe, et un bonus de cerveaux la première fois.
 - La liste des invasions montre les défenseurs et la difficulté estimée face à ta horde, et le combat peut passer en vitesse ×2.
