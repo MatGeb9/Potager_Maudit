@@ -45,6 +45,8 @@ L'appli installée garde sa propre partie, séparée de celle du navigateur : ut
 - La liste des invasions montre les défenseurs et la difficulté estimée face à ta horde, et le combat peut passer en vitesse ×2.
 
 ### Graphismes et sons
+- **Des décors pour chaque invasion** : ferme et meules de foin, village fleuri, place aux platanes, rue pavée avec réverbères, forêt et feu de camp, château, plage avec palmiers et coffre au trésor, ville éclairée, laboratoire et ses bobines électriques, camp militaire et ses projecteurs ; ciel de crépuscule et bâtiments plus grands.
+- **Un potager plus vivant** : ciel de crépuscule, guirlandes lumineuses sur la clôture, citrouilles sculptées qui brillent, petites îles flottantes avec une maison et un moulin.
 - Nuit plus vivante : nuages qui passent devant la lune, étoiles filantes, mer de brume sous l'île, champignons lumineux, lucioles, halo de la lanterne.
 - Sol texturé, ombres sous les objets, plantations et labours qui « poussent » à l'écran.
 - Pièces, cerveaux et expérience qui volent vers les compteurs, confettis aux passages de niveau et aux victoires.
