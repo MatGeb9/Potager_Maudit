@@ -39,7 +39,7 @@ L'appli installée garde sa propre partie, séparée de celle du navigateur : ut
 
 ### En invasion
 - **13 espèces de zombies**, chacune avec son talent : le rôdeur se relève, la fermière galvanise ses voisins, le sprinteur esquive les tirs, le costaud repousse, le croqueur se soigne en mordant, la momie ralentit, le bûcheron frappe deux ennemis, le chevalier encaisse, la sorcière lance des potions de loin, le ballonné explose en tombant, le jardinier soigne la horde, le mastodonte piétine tout autour de lui et le roi des morts relève un zombie tombé.
-- **11 invasions**, de la ferme Dupuis au QG des chasseurs de zombies, en passant par la boulangerie, la caserne des pompiers, l'hôpital de campagne et le laboratoire du savant. Les nouveaux défenseurs lancent des baguettes, arrosent au jet d'eau, soignent leurs alliés ou tirent au pistolet à rayons.
+- **12 invasions**, de la ferme Dupuis au QG des chasseurs de zombies, en passant par le repaire des pirates (un navire à quai, des matelots, des flibustiers et le capitaine Sardine), la boulangerie, la caserne des pompiers, l'hôpital de campagne et le laboratoire du savant. Les nouveaux défenseurs lancent des baguettes, arrosent au jet d'eau, soignent leurs alliés ou tirent au pistolet à rayons.
 - **Hurlement** : une jauge se remplit pendant le combat ; déclenchée, elle rend ta horde plus forte et plus rapide pendant quelques secondes.
 - **Étoiles** : 3 étoiles si personne ne tombe, et un bonus de cerveaux la première fois.
 - La liste des invasions montre les défenseurs et la difficulté estimée face à ta horde, et le combat peut passer en vitesse ×2.
